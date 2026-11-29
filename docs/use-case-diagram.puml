@@ -1,0 +1,63 @@
+﻿@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+actor "User" as User
+actor "Reader" as Reader
+actor "Author" as Author
+actor "Admin" as Admin
+
+Reader --|> User
+Author --|> Reader
+Admin --|> User
+
+rectangle "Internet Blog System" {
+
+    usecase "Register" as UC_Register
+    usecase "Login" as UC_Login
+
+    usecase "View articles" as UC_View
+    usecase "Search articles" as UC_Search
+    usecase "View article details" as UC_Details
+    usecase "Add comment" as UC_Comment
+    usecase "Like article" as UC_Like
+
+    usecase "Create article" as UC_Create
+    usecase "Edit article" as UC_Edit
+    usecase "Delete article" as UC_Delete
+    usecase "Manage own articles" as UC_Manage
+
+    usecase "Manage users" as UC_Users
+    usecase "Moderate articles" as UC_Moderate
+    usecase "Manage categories" as UC_Categories
+    usecase "Moderate comments" as UC_Comments
+}
+
+User -- UC_Register
+User -- UC_Login
+
+Reader -- UC_View
+Reader -- UC_Search
+Reader -- UC_Details
+Reader -- UC_Comment
+Reader -- UC_Like
+
+Author -- UC_Create
+Author -- UC_Edit
+Author -- UC_Delete
+Author -- UC_Manage
+
+Admin -- UC_Users
+Admin -- UC_Moderate
+Admin -- UC_Categories
+Admin -- UC_Comments
+
+UC_View ..> UC_Details : <<include>>
+UC_Comment ..> UC_Login : <<include>>
+UC_Like ..> UC_Login : <<include>>
+UC_Search ..> UC_View : <<extend>>
+UC_Edit ..> UC_Manage : <<extend>>
+UC_Delete ..> UC_Manage : <<extend>>
+
+@enduml
