@@ -1,0 +1,25 @@
+
+name: Documentation CI
+
+on:
+  push:
+    branches: [main, feature/system-design]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check laboratory files
+        run: |
+          test -f docs/architecture.md
+          test -f docs/use-cases.md
+          test -f docs/use-case-diagram.puml
+          test -f docs/use-case-diagram.png
+          test -f docs/class-diagram.puml
+          test -f docs/class-diagram.png
+          echo "All laboratory files exist!"
