@@ -1,0 +1,152 @@
+﻿@startuml
+skinparam classAttributeIconSize 0
+title Internet Blog - Class Diagram
+
+class User {
+-id: int
+-name: string
+-email: string
+-password: string
+-role: string
++register(): bool
++login(): bool
++logout(): void
++updateProfile(): void
++getPosts(): List<Post>
+}
+
+class Post {
+-id: int
+-title: string
+-content: text
+-status: string
+-createdAt: DateTime
++create(): bool
++update(): bool
++delete(): bool
++publish(): bool
++getComments(): List<Comment>
+}
+
+class Category {
+-id: int
+-name: string
+-description: string
+-slug: string
+-createdAt: DateTime
++create(): bool
++update(): bool
++delete(): bool
++getPosts(): List<Post>
++findBySlug(): Category
+}
+
+class Comment {
+-id: int
+-content: string
+-createdAt: DateTime
+-status: string
+-userId: int
++create(): bool
++update(): bool
++delete(): bool
++approve(): bool
++reject(): bool
+}
+
+class Tag {
+-id: int
+-name: string
+-slug: string
+-description: string
+-createdAt: DateTime
++create(): bool
++update(): bool
++delete(): bool
++findByName(): Tag
++getPosts(): List<Post>
+}
+
+class Like {
+-id: int
+-userId: int
+-postId: int
+-createdAt: DateTime
+-type: string
++add(): bool
++remove(): bool
++exists(): bool
++count(): int
++toggle(): bool
+}
+
+class AuthController {
+-userService: UserService
++register(): Response
++login(): Response
++logout(): Response
++showLoginForm(): View
++showRegisterForm(): View
+}
+
+class PostController {
+-postService: PostService
++index(): View
++show(): View
++create(): View
++store(): Response
++update(): Response
++destroy(): Response
+}
+
+class CommentController {
+-commentService: CommentService
++store(): Response
++update(): Response
++destroy(): Response
++approve(): Response
++reject(): Response
+}
+
+class AdminController {
+-adminId: int
++dashboard(): View
++manageUsers(): View
++managePosts(): View
++manageComments(): View
++manageCategories(): View
+}
+
+class PostService {
+-repository: Post
++getAll(): List<Post>
++findById(): Post
++createPost(): Post
++updatePost(): bool
++deletePost(): bool
+}
+
+class UserService {
+-repository: User
++createUser(): User
++findByEmail(): User
++updateUser(): bool
++deleteUser(): bool
++changeRole(): bool
+}
+
+User "1" -- "0..*" Post : writes
+User "1" -- "0..*" Comment : creates
+Post "1" *-- "0..*" Comment : contains
+Category "1" o-- "0..*" Post : categorizes
+Post "*" -- "*" Tag : has
+User "1" -- "0..*" Like : gives
+Post "1" -- "0..*" Like : receives
+
+PostController ..> PostService
+AuthController ..> UserService
+CommentController ..> Comment
+AdminController ..> UserService
+AdminController ..> PostService
+
+@enduml
